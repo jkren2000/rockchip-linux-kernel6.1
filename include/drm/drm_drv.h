@@ -94,6 +94,29 @@ enum drm_driver_feature {
 	 * synchronization of command submission.
 	 */
 	DRIVER_SYNCOBJ_TIMELINE         = BIT(6),
+    /**
+     * @DRIVER_COMPUTE_ACCEL:
+     *
+     * Driver supports compute acceleration devices. This flag is mutually exclusive with
+     * @DRIVER_RENDER and @DRIVER_MODESET. Devices that support both graphics and compute
+     * acceleration should be handled by two drivers that are connected using auxiliary bus.
+     */
+    DRIVER_COMPUTE_ACCEL            = BIT(7),
+    /**
+     * @DRIVER_GEM_GPUVA:
+     *
+     * Driver supports user defined GPU VA bindings for GEM objects.
+     */
+    DRIVER_GEM_GPUVA        = BIT(8),
+    /**
+     * @DRIVER_CURSOR_HOTSPOT:
+     *
+     * Driver supports and requires cursor hotspot information in the
+     * cursor plane (e.g. cursor plane has to actually track the mouse
+     * cursor and the clients are required to set hotspot in order for
+     * the cursor planes to work correctly).
+     */
+    DRIVER_CURSOR_HOTSPOT           = BIT(9),
 
 	/* IMPORTANT: Below are all the legacy flags, add new ones above. */
 
@@ -416,6 +439,13 @@ struct drm_driver {
 	int (*dumb_destroy)(struct drm_file *file_priv,
 			    struct drm_device *dev,
 			    uint32_t handle);
+
+	/**
+         * @show_fdinfo:
+         *
+         * Print device specific fdinfo.  See Documentation/gpu/drm-usage-stats.rst.
+         */
+        void (*show_fdinfo)(struct drm_printer *p, struct drm_file *f);
 
 	/** @major: driver major number */
 	int major;
